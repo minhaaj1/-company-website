@@ -1,1 +1,101 @@
-// Jenkinsfile - Project 02 // Step 1: Replace the placeholder values in the "environment" block. // Helper: run ONE command on the deployment server using SSH. def runOnDeployServer(String command) { withCredentials([sshUserPrivateKey(credentialsId: env.DEPLOYMENT_SSH_CREDENTIAL_ID,                                       keyFileVariable: 'SSH_KEY',                                       usernameVariable: 'SSH_USER')]) { sh "ssh -i \$SSH_KEY -o StrictHostKeyChecking=accept-new " + "\$SSH_USER@${env.DEPLOYMENT_SERVER_IP} '${command}'"    } } pipeline { agent none                        options {        skipDefaultCheckout(true)         } // No default agent. Each part picks its own. // We do our own Checkout stage. environment {        DOCKERHUB_USERNAME           = 'DOCKERHUB_USERNAME'        DOCKERHUB_REPOSITORY         = 'DOCKERHUB_REPOSITORY'        DOCKERHUB_CREDENTIAL_ID      = 'dockerhub-credentials'        DEPLOYMENT_SERVER_IP         = 'DEPLOYMENT_SERVER_IP'        DEPLOYMENT_SSH_CREDENTIAL_ID = 'deployment-server-ssh'        GITHUB_REPOSITORY_URL        = 'GITHUB_REPOSITORY_URL'        IMAGE_NAME                   = "${DOCKERHUB_USERNAME}/${DOCKERHUB_REPOSITORY}"        CONTAINER_NAME               = 'company-website'    } stages { // ===== PART 1: runs on the BUILD SERVER ===== stage('Build Server Tasks') { agent { label 'build-server' } stages { stage('Checkout') { steps { git branch: 'main', url: "${GITHUB_REPOSITORY_URL}"                    }                } stage('Docker Image Build') { steps { sh 'docker build -t $IMAGE_NAME:$BUILD_NUMBER -t $IMAGE_NAME:latest .'                    }                } stage('Docker Hub Login') { steps { withCredentials([usernamePassword(                                credentialsId: env.DOCKERHUB_CREDENTIAL_ID,                                usernameVariable: 'DH_USER',                                passwordVariable: 'DH_PASS')]) { sh 'echo "$DH_PASS" | docker login -u "$DH_USER" --password-stdin'                        }                    }                } stage('Docker Image Push') {       steps {                        sh 'docker push $IMAGE_NAME:$BUILD_NUMBER'                        sh 'docker push $IMAGE_NAME:latest'                    }                    post {                        always { sh 'docker logout' }                    }                }            }        }         // ===== PART 2: Jenkins sends SSH commands to the DEPLOYMENT SERVER =====        // These stages only send commands. They never build an image.        stage('Deployment Server Tasks') {            agent { label 'built-in' }            stages {                 stage('Connect to Deployment Server') {                    steps {                        script { runOnDeployServer('hostname && docker --version') }                    }                }                 stage('Pull Latest Image') {                    steps {                        script { runOnDeployServer("docker pull ${IMAGE_NAME}:latest") }                    }                }                 stage('Stop Old Container') {                    steps {                        script {                            runOnDeployServer("docker stop ${CONTAINER_NAME} || true")                            runOnDeployServer("docker rm ${CONTAINER_NAME} || true")                        }                    }                }                 stage('Run New Container') {                    steps {                        script {                            runOnDeployServer("docker run -d --name ${CONTAINER_NAME} " +                                "--restart unless-stopped -p 9090:80 ${IMAGE_NAME}:latest")                        }                    }                }                 stage('Verify Deployment') {                    steps {                        script {                            runOnDeployServer("sleep 3 && docker ps --filter name=${CONTAINER_NAME} " +                                "&& curl -fsS -o /dev/null http://localhost:9090 " +                                "&& echo Website is running")                        }                    }                }            }        }    }     post {        success { echo 'Done. Open http://DEPLOYMENT-PUBLIC-IP:9090 in your browser.' }        failure { echo 'Failed. Read the Console Output to find the stage that failed.' }    } }
+
+pipeline {
+    agent none
+
+    environment {
+        DOCKERHUB_USERNAME = 'minhaj1'
+        IMAGE_NAME = 'company-website'
+        CONTAINER_NAME = 'company-landing-page'
+        DEPLOY_IP = '32.236.235.151'
+        PORT = '9090'
+    }
+
+    stages {
+
+        stage('Checkout and Build') {
+            agent {
+                label 'build-node'
+            }
+            steps {
+                echo 'Checking out GitHub repository...'
+                checkout scm
+
+                echo 'Building Docker image...'
+                sh '''
+                    docker build -t ${DOCKERHUB_USERNAME}/${IMAGE_NAME}:${BUILD_NUMBER} .
+                '''
+            }
+        }
+
+        stage('Push to Docker Hub') {
+            agent {
+                label 'build-node'
+            }
+            steps {
+                withCredentials([
+                    usernamePassword(
+                        credentialsId: 'dockerhub-credentials',
+                        usernameVariable: 'DOCKER_USER',
+                        passwordVariable: 'DOCKER_PASS'
+                    )
+                ]) {
+                    sh '''
+                        echo "$DOCKER_PASS" | docker login \
+                            -u "$DOCKER_USER" --password-stdin
+
+                        docker push ${DOCKERHUB_USERNAME}/${IMAGE_NAME}:${BUILD_NUMBER}
+
+                        docker logout
+                    '''
+                }
+            }
+        }
+
+        stage('Deploy Application') {
+            agent {
+                label 'build-node'
+            }
+            steps {
+                withCredentials([
+                    file(credentialsId: 'deploy-key', variable: 'SSH_KEY'),
+                    usernamePassword(
+                        credentialsId: 'dockerhub-credentials',
+                        usernameVariable: 'DOCKER_USER',
+                        passwordVariable: 'DOCKER_PASS'
+                    )
+                ]) {
+                    sh '''
+                        echo "$DOCKER_PASS" | ssh -i "$SSH_KEY" \
+                            -o StrictHostKeyChecking=accept-new \
+                            ubuntu@${DEPLOY_IP} \
+                            'docker login -u minhaj1 --password-stdin'
+
+                        ssh -i "$SSH_KEY" \
+                            -o StrictHostKeyChecking=accept-new \
+                            ubuntu@${DEPLOY_IP} "
+                                docker pull ${DOCKERHUB_USERNAME}/${IMAGE_NAME}:${BUILD_NUMBER} &&
+                                (docker rm -f ${CONTAINER_NAME} || true) &&
+                                docker run -d \
+                                    --name ${CONTAINER_NAME} \
+                                    -p ${PORT}:80 \
+                                    --restart unless-stopped \
+                                    ${DOCKERHUB_USERNAME}/${IMAGE_NAME}:${BUILD_NUMBER} &&
+                                docker logout
+                            "
+                    '''
+                }
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'Application deployed successfully!'
+            echo "Website: http://${DEPLOY_IP}:${PORT}"
+        }
+
+        failure {
+            echo 'Pipeline failed. Check Console Output.'
+        }
+    }
+}
