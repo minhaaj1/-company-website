@@ -1,208 +1,190 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Minhaj K K - Aspiring DevOps Engineer. Linux, AWS, Docker, Jenkins and CI/CD projects.">
-  <title>Minhaj K K | Aspiring DevOps Engineer</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080c12">
+  <meta name="description" content="Minhaj — aspiring DevOps engineer exploring cloud, automation and reliable systems.">
+  <title>Minhaj — DevOps, Cloud & Automation</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+  <div class="noise" aria-hidden="true"></div>
 
-  <div class="background-grid"></div>
-  <div class="ambient ambient-one"></div>
-  <div class="ambient ambient-two"></div>
-  <div class="cloud cloud-one"></div>
-  <div class="cloud cloud-two"></div>
-  <div class="cloud cloud-three"></div>
-  <div class="stars" id="stars"></div>
-
-  <header class="navbar">
-    <a href="#home" class="logo">MK<span>.</span></a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">☰</button>
-    <nav id="navMenu">
-      <a href="#home">Home</a>
+  <header class="site-header" id="top">
+    <a class="brand" href="#top" aria-label="Minhaj home"><span class="brand-mark">m<span>.</span></span><span class="brand-label">MINHAJ<span> / DEVOPS</span></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Open navigation"><span></span><span></span></button>
+    <nav class="primary-nav" id="primaryNav" aria-label="Main navigation">
       <a href="#about">About</a>
-      <a href="#skills">Skills</a>
+      <a href="#toolkit">Toolkit</a>
+      <a href="#journey">Journey</a>
       <a href="#projects">Projects</a>
-      <a href="#education">Education</a>
-      <a href="#contact" class="nav-contact">Let's Talk <span>↗</span></a>
+      <a class="nav-contact" href="#contact">Let’s talk <span>↗</span></a>
     </nav>
   </header>
 
   <main>
-    <section class="hero" id="home">
-      <div class="hero-content reveal">
-        <div class="availability"><span class="status-dot"></span> OPEN TO OPPORTUNITIES</div>
-        <p class="eyebrow">HELLO, I'M</p>
-        <h1>Minhaj <span>K K</span></h1>
-        <h2>Building reliable systems.<br><span id="typedText"></span><span class="cursor">|</span></h2>
-        <p class="hero-description">
-          Aspiring DevOps Engineer passionate about Linux, cloud infrastructure,
-          automation and building dependable deployment workflows.
-        </p>
-        <div class="hero-buttons">
-          <a href="#projects" class="button primary">Explore my work <span>↗</span></a>
-          <a href="mailto:minhajkuttamboor@gmail.com" class="button secondary">Contact me</a>
+    <section class="hero section-shell" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot"></span> BUILDING MY WAY INTO THE CLOUD</p>
+        <h1 id="heroTitle">Hey, I’m <span class="name-accent">Minhaj.</span><br><span class="hero-subline">I like making things <em>work better.</em></span></h1>
+        <p class="hero-intro">An <span class="rotating-role" id="rotatingRole">Aspiring DevOps Engineer</span> learning to connect code, cloud and automation — one useful build at a time.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#projects">Explore my work <span>↘</span></a>
+          <a class="text-link" href="#toolkit">Meet my toolkit <span>↗</span></a>
         </div>
-        <div class="hero-socials">
-          <a href="https://github.com/minhaaj1" target="_blank" rel="noopener">GitHub ↗</a>
-          <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn ↗</a>
-          <span>Based in Kerala, India</span>
-        </div>
+        <div class="hero-meta"><span>BASED IN INDIA</span><span class="meta-divider"></span><span>ALWAYS LEARNING<span class="tiny-spark"> ✳</span></span></div>
       </div>
 
-      <div class="terminal-wrap reveal">
-        <div class="terminal-glow"></div>
-        <div class="terminal">
-          <div class="terminal-header">
-            <div class="window-dots"><i></i><i></i><i></i></div>
-            <span>minhaj@devops: ~</span>
-            <span class="terminal-menu">•••</span>
-          </div>
-          <div class="terminal-body">
-            <p><span class="terminal-green">➜</span> <span class="terminal-blue">~</span> whoami</p>
-            <p class="terminal-output">minhaj-k-k</p>
-            <p><span class="terminal-green">➜</span> <span class="terminal-blue">~</span> cat role.txt</p>
-            <p class="terminal-output">Aspiring DevOps Engineer</p>
-            <p><span class="terminal-green">➜</span> <span class="terminal-blue">~</span> ls skills/</p>
-            <div class="terminal-tags">
-              <span>linux</span><span>aws</span><span>docker</span>
-              <span>jenkins</span><span>git</span><span>bash</span>
-            </div>
-            <p><span class="terminal-green">➜</span> <span class="terminal-blue">~</span> <span class="terminal-blink">_</span></p>
-          </div>
-          <div class="terminal-footer"><span>● SYSTEM ONLINE</span><span>UTF-8</span></div>
+      <div class="hero-art" aria-label="A looping cloud and infinity illustration representing build, deploy and repeat">
+        <div class="art-glow art-glow-one"></div><div class="art-glow art-glow-two"></div>
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <svg class="infinity-svg" viewBox="0 0 520 330" role="img" aria-hidden="true">
+          <defs>
+            <linearGradient id="infinityGradient" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#a7f36a"/><stop offset=".48" stop-color="#6de2ce"/><stop offset="1" stop-color="#7b8cff"/>
+            </linearGradient>
+            <filter id="softGlow"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <path class="infinity-track" d="M 46 165 C 104 65 177 65 260 165 C 343 265 416 265 474 165 C 416 65 343 65 260 165 C 177 265 104 265 46 165 Z"/>
+          <path class="infinity-line" d="M 46 165 C 104 65 177 65 260 165 C 343 265 416 265 474 165 C 416 65 343 65 260 165 C 177 265 104 265 46 165 Z"/>
+          <circle class="track-point point-a" r="6"><animateMotion dur="8s" repeatCount="indefinite" path="M 46 165 C 104 65 177 65 260 165 C 343 265 416 265 474 165 C 416 65 343 65 260 165 C 177 265 104 265 46 165 Z"/></circle>
+          <circle class="track-point point-b" r="4"><animateMotion dur="8s" begin="-4s" repeatCount="indefinite" path="M 46 165 C 104 65 177 65 260 165 C 343 265 416 265 474 165 C 416 65 343 65 260 165 C 177 265 104 265 46 165 Z"/></circle>
+        </svg>
+        <div class="cloud-core">
+          <div class="cloud-icon"><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M17.5 39.5h29a11 11 0 0 0 .8-22A15.5 15.5 0 0 0 17 14.2a12.7 12.7 0 0 0 .5 25.3Z"/><path class="cloud-check" d="m25 27 5 5 10-11"/></svg></div>
+          <span class="core-label">CLOUD<br>LOOP</span>
         </div>
+        <div class="orbit-label label-build"><span>01</span> BUILD</div>
+        <div class="orbit-label label-deploy"><span>02</span> DEPLOY</div>
+        <div class="orbit-label label-repeat"><span>03</span> REPEAT</div>
+        <div class="floating-chip chip-docker"><span class="chip-symbol">▣</span> Docker</div>
+        <div class="floating-chip chip-aws"><span class="chip-symbol">⌁</span> AWS</div>
+        <div class="floating-chip chip-git"><span class="chip-symbol">⌘</span> Git</div>
+        <p class="art-caption">LEARN. BUILD. SHIP. LOOP.</p>
       </div>
-      <a class="scroll-indicator" href="#about"><span></span> SCROLL TO EXPLORE</a>
+      <a class="scroll-cue" href="#about"><span class="scroll-cue-line"></span> SCROLL TO EXPLORE</a>
     </section>
 
-    <section class="section about-section" id="about">
-      <div class="section-heading reveal">
-        <p class="eyebrow">01 / ABOUT ME</p>
-        <h2>Learning. Building.<br><span>Automating.</span></h2>
-      </div>
-      <div class="about-layout">
+    <section class="about section-shell section-pad" id="about">
+      <div class="section-kicker"><span>01 / A LITTLE ABOUT ME</span><span class="kicker-line"></span></div>
+      <div class="about-grid">
+        <h2 class="section-heading reveal">Curious by nature.<br><span class="muted-heading">Builder by practice.</span></h2>
         <div class="about-copy reveal">
-          <p class="large-copy">
-            I'm an aspiring DevOps Engineer focused on turning infrastructure
-            challenges into practical, automated solutions.
-          </p>
-          <p>
-            My hands-on learning journey includes Linux administration, AWS
-            cloud fundamentals, Docker containerization and Jenkins CI/CD.
-            I enjoy understanding how systems work, troubleshooting issues
-            and continuously improving my technical skills.
-          </p>
-          <p>
-            I'm currently pursuing my BCA and DevOps engineering training,
-            while building projects that strengthen my real-world experience.
-          </p>
-          <a class="text-link" href="https://github.com/minhaaj1" target="_blank" rel="noopener">Explore my GitHub <span>↗</span></a>
-        </div>
-        <div class="about-stats reveal">
-          <div class="stat-card"><strong>Linux</strong><span>System administration</span></div>
-          <div class="stat-card"><strong>AWS</strong><span>Cloud fundamentals</span></div>
-          <div class="stat-card"><strong>CI/CD</strong><span>Pipeline automation</span></div>
-          <div class="stat-card"><strong>Docker</strong><span>Container workflows</span></div>
+          <p>I’m Minhaj, a BCA student and aspiring DevOps engineer. I’m interested in what happens behind the screen: the systems, workflows and small automations that help software run smoothly.</p>
+          <p>I learn best by getting hands-on — trying a tool, breaking a setup, understanding why, and making it work better the next time.</p>
+          <div class="about-note"><span class="note-icon">↗</span><span>Currently exploring <strong>cloud infrastructure, CI/CD and container workflows.</strong></span></div>
         </div>
       </div>
+      <div class="about-bottomline"><span>LESS TALK, MORE TERMINAL.</span><span>SCROLL-LED · HANDS-ON · ALWAYS EVOLVING</span></div>
     </section>
 
-    <section class="section" id="skills">
-      <div class="section-heading reveal">
-        <p class="eyebrow">02 / TECHNICAL SKILLS</p>
-        <h2>Tools I work <span>with.</span></h2>
-        <p class="section-description">Technologies I've been learning and applying through hands-on practice and projects.</p>
+    <section class="toolkit section-shell section-pad" id="toolkit">
+      <div class="section-kicker"><span>02 / THE TOOLKIT</span><span class="kicker-line"></span></div>
+      <div class="toolkit-heading-row">
+        <div><h2 class="section-heading reveal">The right tool<br><span class="muted-heading">for the right job.</span></h2><p class="section-lead reveal">A growing toolkit. No fake skill bars — just the things I’m working with and learning next.</p></div>
+        <div class="tool-count"><span class="count-number">08</span><span>CORE TOOLS<br>& TECHNOLOGIES</span></div>
       </div>
-      <div class="skills-grid">
-        <article class="skill-card reveal"><div class="skill-icon">⌘</div><h3>Linux</h3><p>Ubuntu · Users & permissions · SSH · systemd</p><span class="skill-level">CORE SKILL</span></article>
-        <article class="skill-card reveal"><div class="skill-icon">☁</div><h3>AWS</h3><p>EC2 · Cloud fundamentals · Security Groups</p><span class="skill-level">CORE SKILL</span></article>
-        <article class="skill-card reveal"><div class="skill-icon">▣</div><h3>Docker</h3><p>Images · Containers · Docker Hub</p><span class="skill-level">CORE SKILL</span></article>
-        <article class="skill-card reveal"><div class="skill-icon">⟳</div><h3>Jenkins & CI/CD</h3><p>Jenkins pipelines · Build · Test · Deploy</p><span class="skill-level">CORE SKILL</span></article>
-        <article class="skill-card reveal"><div class="skill-icon">⑂</div><h3>Git & GitHub</h3><p>Version control · Branches · Repositories</p><span class="skill-level">WORKFLOW</span></article>
-        <article class="skill-card reveal"><div class="skill-icon">$</div><h3>Bash Scripting</h3><p>Shell commands · Automation · Cron jobs</p><span class="skill-level">WORKFLOW</span></article>
-        <article class="skill-card reveal"><div class="skill-icon">◉</div><h3>Monitoring</h3><p>Prometheus · Grafana · Node Exporter</p><span class="skill-level">PROJECT EXPERIENCE</span></article>
-        <article class="skill-card reveal"><div class="skill-icon">◇</div><h3>Web Servers</h3><p>Nginx · Apache · UFW firewall</p><span class="skill-level">PRACTICAL SKILL</span></article>
+      <div class="tool-filter" role="tablist" aria-label="Filter tools">
+        <button class="filter-button is-active" role="tab" aria-selected="true" data-filter="all">All tools <span>08</span></button>
+        <button class="filter-button" role="tab" aria-selected="false" data-filter="systems">Systems <span>03</span></button>
+        <button class="filter-button" role="tab" aria-selected="false" data-filter="delivery">Delivery <span>03</span></button>
+        <button class="filter-button" role="tab" aria-selected="false" data-filter="cloud">Cloud & observe <span>02</span></button>
       </div>
-      <p class="learning-note reveal"><span>↗</span> Currently expanding my knowledge of Kubernetes and cloud-native technologies.</p>
+      <div class="tool-grid" id="toolGrid">
+        <article class="tool-card reveal" data-category="systems"><div class="tool-top"><span class="tool-monogram">L</span><span class="tool-category">SYSTEMS</span></div><h3>Linux</h3><p>Command line, files, permissions and everyday system tasks.</p><span class="tool-status status-active">Working with it</span></article>
+        <article class="tool-card reveal" data-category="systems"><div class="tool-top"><span class="tool-monogram">G</span><span class="tool-category">VERSION CONTROL</span></div><h3>Git & GitHub</h3><p>Track changes, work with repositories and manage code versions.</p><span class="tool-status status-active">Working with it</span></article>
+        <article class="tool-card reveal" data-category="systems"><div class="tool-top"><span class="tool-monogram">N</span><span class="tool-category">WEB SERVER</span></div><h3>Nginx</h3><p>Web serving, reverse proxy basics and service configuration.</p><span class="tool-status status-active">Working with it</span></article>
+        <article class="tool-card reveal" data-category="delivery"><div class="tool-top"><span class="tool-monogram">D</span><span class="tool-category">CONTAINERS</span></div><h3>Docker</h3><p>Package applications into containers for repeatable environments.</p><span class="tool-status status-active">Working with it</span></article>
+        <article class="tool-card reveal" data-category="delivery"><div class="tool-top"><span class="tool-monogram">J</span><span class="tool-category">CI / CD</span></div><h3>Jenkins</h3><p>Explore automated builds and delivery pipelines.</p><span class="tool-status status-active">Working with it</span></article>
+        <article class="tool-card reveal" data-category="cloud"><div class="tool-top"><span class="tool-monogram">a</span><span class="tool-category">CLOUD</span></div><h3>AWS</h3><p>Cloud fundamentals and the building blocks of infrastructure.</p><span class="tool-status status-active">Learning by doing</span></article>
+        <article class="tool-card reveal" data-category="cloud"><div class="tool-top"><span class="tool-monogram">P</span><span class="tool-category">MONITORING</span></div><h3>Prometheus</h3><p>Understand metrics collection and service monitoring.</p><span class="tool-status status-next">Exploring</span></article>
+        <article class="tool-card reveal" data-category="delivery"><div class="tool-top"><span class="tool-monogram">G</span><span class="tool-category">VISUALIZATION</span></div><h3>Grafana</h3><p>Turn monitoring data into dashboards that tell a clear story.</p><span class="tool-status status-next">Exploring</span></article>
+      </div>
+      <div class="toolkit-foot"><span class="tool-legend"><i class="legend-dot active-dot"></i> Working with it <i class="legend-dot next-dot"></i> Exploring</span><span>TOOLS CHANGE. THE CURIOSITY STAYS.</span></div>
     </section>
 
-    <section class="section projects-section" id="projects">
-      <div class="section-heading reveal">
-        <p class="eyebrow">03 / SELECTED WORK</p>
-        <h2>Projects built through <span>practice.</span></h2>
-        <p class="section-description">Practical work that demonstrates my learning in infrastructure, automation and application development.</p>
+    <section class="journey section-shell section-pad" id="journey">
+      <div class="section-kicker"><span>03 / THE JOURNEY</span><span class="kicker-line"></span></div>
+      <div class="journey-intro"><h2 class="section-heading reveal">Not a straight line.<br><span class="muted-heading">A system in progress.</span></h2><p class="section-lead reveal">A few checkpoints in the path — with plenty of room for what comes next.</p></div>
+      <div class="journey-track" aria-label="Learning journey in three stages">
+        <div class="journey-rail"><span class="rail-progress"></span><span class="rail-arrow">↗</span></div>
+        <article class="journey-stop stop-one reveal"><div class="stop-marker"><span>01</span></div><span class="stop-phase">THE FOUNDATION</span><h3>Learn the basics.</h3><p>Building a strong base in computer applications, Linux, networking concepts and version control.</p><div class="stop-tags"><span>BCA</span><span>Linux</span><span>Git</span></div></article>
+        <article class="journey-stop stop-two reveal"><div class="stop-marker"><span>02</span></div><span class="stop-phase">THE BUILD PHASE</span><h3>Make it work.</h3><p>Practising containers, cloud fundamentals and CI/CD by turning concepts into small working labs.</p><div class="stop-tags"><span>Docker</span><span>AWS</span><span>Jenkins</span></div></article>
+        <article class="journey-stop stop-three reveal"><div class="stop-marker"><span>03</span></div><span class="stop-phase">THE NEXT LOOP</span><h3>Go deeper.</h3><p>Keep moving toward infrastructure as code, orchestration and better observability.</p><div class="stop-tags"><span>Terraform</span><span>Kubernetes</span><span>Monitoring</span></div></article>
       </div>
-      <div class="projects-grid">
-        <article class="project-card featured-project reveal">
-          <div class="project-top"><span class="project-number">01</span><span class="project-type">CI/CD · CLOUD</span></div>
-          <div class="project-visual pipeline-visual">
-            <div class="pipeline-node">GIT</div><span>→</span><div class="pipeline-node">JENKINS</div><span>→</span><div class="pipeline-node">DOCKER</div><span>→</span><div class="pipeline-node">AWS</div>
+      <div class="journey-footer"><span>NO FINISH LINE — JUST THE NEXT BUILD.</span><span class="journey-loop">↻ KEEP LEARNING</span></div>
+    </section>
+
+    <section class="projects section-shell section-pad" id="projects">
+      <div class="section-kicker"><span>04 / SELECTED BUILDS</span><span class="kicker-line"></span></div>
+      <div class="projects-heading"><h2 class="section-heading reveal">Ideas into<br><span class="muted-heading">working systems.</span></h2><p class="section-lead reveal">A closer look at the labs and builds shaping my DevOps journey. Scroll the projects — the screen updates as you go.</p></div>
+      <div class="project-layout">
+        <div class="laptop-sticky">
+          <div class="laptop-wrap">
+            <div class="laptop-camera"></div>
+            <div class="laptop-screen">
+              <div class="screen-topbar"><span class="screen-brand"><i></i> MINHAJ / LAB</span><span class="screen-window-dots"><b></b><b></b><b></b></span></div>
+              <div class="screen-content" id="screenContent" aria-live="polite">
+                <div class="screen-index">PROJECT_01 <span>MONITORING</span></div>
+                <h3 id="screenTitle">Server<br><em>watchtower.</em></h3>
+                <p id="screenDescription">A monitoring lab focused on visibility — collect metrics, understand system health and bring the signals together.</p>
+                <div class="screen-visual" id="screenVisual">
+                  <div class="metric-card"><span>CPU LOAD</span><strong>24<span>%</span></strong><div class="metric-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+                  <div class="metric-card"><span>UPTIME</span><strong>99<span>.9%</span></strong><div class="uptime-line"></div></div>
+                </div>
+                <div class="screen-stack" id="screenStack"><span>Docker</span><span>Prometheus</span><span>Grafana</span></div>
+                <div class="screen-footer"><span>BUILD / LEARN / IMPROVE</span><span id="screenNumber">01 — 03</span></div>
+              </div>
+            </div>
+            <div class="laptop-base"><div class="laptop-notch"></div></div>
+            <div class="laptop-shadow"></div>
           </div>
-          <h3>Automated Website Deployment</h3>
-          <p>Built a Jenkins pipeline to retrieve source code from GitHub, build a Docker image, push it to Docker Hub and deploy the container to an AWS EC2 server over SSH.</p>
-          <div class="project-tags"><span>AWS EC2</span><span>Jenkins</span><span>Docker</span><span>GitHub</span></div>
-          <a href="https://github.com/minhaaj1/-company-website" target="_blank" rel="noopener" class="project-link">View repository <span>↗</span></a>
-        </article>
-
-        <article class="project-card reveal">
-          <div class="project-top"><span class="project-number">02</span><span class="project-type">LINUX · MONITORING</span></div>
-          <div class="project-visual monitor-visual">
-            <div class="monitor-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-            <span>SERVER METRICS</span>
-          </div>
-          <h3>Linux Server Monitoring</h3>
-          <p>Configured server monitoring with Prometheus, Grafana and Node Exporter to observe system metrics, including CPU, memory and disk usage.</p>
-          <div class="project-tags"><span>Linux</span><span>Prometheus</span><span>Grafana</span></div>
-          <a href="https://github.com/minhaaj1" target="_blank" rel="noopener" class="project-link">Explore GitHub <span>↗</span></a>
-        </article>
-
-        <article class="project-card reveal">
-          <div class="project-top"><span class="project-number">03</span><span class="project-type">MOBILE · AI</span></div>
-          <div class="project-visual ai-visual"><div class="ai-orbit"><span>AI</span></div><span>IMAGE ANALYSIS</span></div>
-          <h3>Skin Disease Detection App</h3>
-          <p>Developed a Flutter application connected to a Python CNN model through a REST API to process user-uploaded images and return predictions.</p>
-          <div class="project-tags"><span>Flutter</span><span>Python</span><span>CNN</span><span>REST API</span></div>
-          <a href="https://github.com/minhaaj1" target="_blank" rel="noopener" class="project-link">Explore GitHub <span>↗</span></a>
-        </article>
-      </div>
-      <p class="project-note reveal">More code and experiments on <a href="https://github.com/minhaaj1" target="_blank" rel="noopener">GitHub ↗</a></p>
-    </section>
-
-    <section class="section education-section" id="education">
-      <div class="section-heading reveal">
-        <p class="eyebrow">04 / EDUCATION</p>
-        <h2>My learning <span>journey.</span></h2>
-      </div>
-      <div class="timeline">
-        <div class="timeline-item reveal"><span class="timeline-dot"></span><p class="timeline-date">ONGOING</p><h3>Bachelor of Computer Applications (BCA)</h3><p>IHRD College, Thamarassery · University of Calicut</p></div>
-        <div class="timeline-item reveal"><span class="timeline-dot"></span><p class="timeline-date">JUNE 2025 — ONGOING</p><h3>DevOps Engineering Training</h3><p>Zoople Technologies · Linux, CI/CD, Docker, Jenkins, AWS and Networking</p></div>
-        <div class="timeline-item reveal"><span class="timeline-dot"></span><p class="timeline-date">COMPLETED</p><h3>Higher Secondary Education</h3><p>Commerce with Computer Application · Kuttamboor Higher Secondary School</p></div>
-      </div>
-    </section>
-
-    <section class="section contact-section" id="contact">
-      <div class="contact-panel reveal">
-        <p class="eyebrow">05 / GET IN TOUCH</p>
-        <h2>Let's build something<br><span>reliable together.</span></h2>
-        <p>I'm interested in entry-level DevOps, Cloud and Linux opportunities. Feel free to connect or reach out.</p>
-        <a href="mailto:minhajkuttamboor@gmail.com" class="button primary">Send me an email ↗</a>
-        <div class="contact-links">
-          <a href="https://github.com/minhaaj1" target="_blank" rel="noopener">GitHub ↗</a>
-          <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn ↗</a>
-          <a href="mailto:minhajkuttamboor@gmail.com">Email ↗</a>
+          <div class="laptop-caption"><span class="caption-pulse"></span> LIVE PROJECT PREVIEW <span class="caption-separator">/</span> SCROLL TO SWITCH</div>
+        </div>
+        <div class="project-list" id="projectList">
+          <article class="project-item is-current" data-project="0" data-title="Server watchtower." data-description="A monitoring lab focused on visibility — collect metrics, understand system health and bring the signals together." data-tools="Docker|Prometheus|Grafana|Node Exporter" data-type="MONITORING LAB" data-stage="LAB BUILD">
+            <div class="project-item-top"><span>01 / MONITORING</span><span class="project-stage">LAB BUILD</span></div>
+            <h3>Server Monitoring<br>& Alerting Platform</h3>
+            <p>Make the invisible visible. A monitoring setup built around metrics, dashboards and a clearer view of server health.</p>
+            <div class="project-tools"><span>Docker</span><span>Prometheus</span><span>Grafana</span><span>Node Exporter</span></div>
+            <div class="project-outcome"><span class="outcome-icon">↗</span><span><strong>FOCUS</strong> Observability · Metrics · Dashboards</span></div>
+          </article>
+          <article class="project-item" data-project="1" data-title="Pipeline autopilot." data-description="A CI/CD learning build exploring how a code push can trigger an automated build and delivery workflow." data-tools="GitHub|Jenkins|Docker|AWS" data-type="CI / CD" data-stage="PIPELINE LAB">
+            <div class="project-item-top"><span>02 / AUTOMATION</span><span class="project-stage">PIPELINE LAB</span></div>
+            <h3>Jenkins CI/CD<br>Pipeline</h3>
+            <p>From code push to automated workflow. Exploring how GitHub, Jenkins and containers can connect a delivery pipeline.</p>
+            <div class="project-tools"><span>GitHub</span><span>Jenkins</span><span>Docker</span><span>AWS</span></div>
+            <div class="project-outcome"><span class="outcome-icon">↗</span><span><strong>FOCUS</strong> Automation · Build · Delivery</span></div>
+          </article>
+          <article class="project-item" data-project="2" data-title="GitOps orbit." data-description="A platform concept for exploring infrastructure, deployment automation and Git-driven operations as one connected workflow." data-tools="GitLab|Terraform|Kubernetes|Argo CD" data-type="GITOPS CONCEPT" data-stage="IN PROGRESS">
+            <div class="project-item-top"><span>03 / CLOUD NATIVE</span><span class="project-stage stage-progress">IN PROGRESS</span></div>
+            <h3>DevOps GitOps<br>Platform</h3>
+            <p>A longer-form build concept connecting infrastructure provisioning, cluster deployment and Git-based operations.</p>
+            <div class="project-tools"><span>GitLab</span><span>Terraform</span><span>Kubernetes</span><span>Argo CD</span></div>
+            <div class="project-outcome"><span class="outcome-icon">↗</span><span><strong>FOCUS</strong> Infrastructure · GitOps · Cloud</span></div>
+          </article>
         </div>
       </div>
+      <p class="projects-disclaimer">Project labels reflect learning labs and work in progress — details and live links can be added as each build is published.</p>
+    </section>
+
+    <section class="contact section-shell section-pad" id="contact">
+      <div class="contact-orbit" aria-hidden="true"><div class="contact-orbit-ring"></div><div class="contact-orbit-core">∞</div><span class="contact-orbit-tag">NEXT BUILD</span></div>
+      <div class="section-kicker"><span>05 / WHAT’S NEXT?</span><span class="kicker-line"></span></div>
+      <div class="contact-content">
+        <p class="eyebrow"><span class="status-dot"></span> OPEN TO LEARNING & COLLABORATING</p>
+        <h2>Let’s make<br>something <span class="contact-gradient">reliable.</span></h2>
+        <p class="contact-copy">I’m at the beginning of the journey, and that’s the exciting part. Always up for learning, building and connecting with people who love solving problems.</p>
+        <div class="contact-actions"><a class="button button-primary" href="https://github.com/minhaaj1" target="_blank" rel="noreferrer">Find me on GitHub <span>↗</span></a><a class="text-link" href="#top">Back to the beginning <span>↑</span></a></div>
+      </div>
+      <div class="contact-bottom"><span>MINHAJ <i>·</i> ASPIRING DEVOPS ENGINEER</span><span>BUILD <b>∞</b> LEARN <b>∞</b> REPEAT</span><span>© <span id="currentYear">2026</span></span></div>
     </section>
   </main>
-
-  <footer><a href="#home" class="logo">MK<span>.</span></a><p>Designed & built by Minhaj K K</p><span>© <span id="year"></span> · KEEP BUILDING.</span></footer>
-
-  <script src="script.js"></script>
 </body>
 </html>
